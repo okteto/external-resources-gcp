@@ -3,6 +3,7 @@ const {PubSub} = require('@google-cloud/pubsub');
 const projectId = process.env.GCP_PROJECT_ID;
 const topicName = process.env.TOPIC;
 const pubsub = new PubSub({projectId});
+const topic = pubsub.topic(topicName);
 
 const app = express()
 app.use(express.json());
@@ -13,9 +14,7 @@ app.get('/healthz', function (req, res) {
 })
 
 app.post('/order', function (req, res) {
-  const payload = JSON.stringify(req.body);
-  const topic = pubsub.topic(topicName);
-  topic.publish(Buffer.from(payload))
+  topic.publishMessage({json: req.body})
   .then(() => {
     console.log(`order sent to the kitchen 👩🏼‍🍳👨🏻‍🍳`);
     res.sendStatus(201);
