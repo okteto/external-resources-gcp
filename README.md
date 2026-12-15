@@ -13,13 +13,13 @@ This is an example of how to configure and deploy a development environment that
 1. A GCP account
 1. An Okteto account ([Sign-up](https://www.okteto.com/try-free/) for 30 day, self-hosted free trial)
 1. [Create a service account key](https://cloud.google.com/iam/docs/keys-create-delete) with create/read/write/delete permissions to pub/sub and storage of IAM keys for your GCP accoun.
-1. Add the following [Admin variables](https://www.okteto.com/docs/admin/dashboard/#admin-variables) in your Okteto cluster:
+1. Add the following [Admin variables](https://www.okteto.com/docs/admin/admin-variables/) in your Okteto cluster:
 
         GCP_SERVICE_KEY: The `base64` encoded service account key with permission to create, write, read, and delete cloud resources. 
         GCP_PROJECT_ID: The project id you would like to use to create the cloud resources
 
 
-> If you are using Okteto Self-Hosted, you can also use a [Workload Identity](https://www.okteto.com/docs/self-hosted/administration/configuration/#workload-identity)
+> If you are using Okteto Self-Hosted, you can also use a [Workload Identity](https://www.okteto.com/docs/admin/cloud-credentials/gcp-cloud-credentials/)
 
 Once this is configured, anyone with access to your Okteto instance will be able to deploy a development environment, including the required cloud infrastructure, automatically.
 
