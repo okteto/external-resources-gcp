@@ -1,9 +1,9 @@
-FROM golang:buster as dev
+FROM golang:1.26-trixie AS dev
 
 WORKDIR /usr/src/app
 RUN go install github.com/codegangsta/gin@latest
 COPY go.mod go.sum /usr/src/app/
-RUN go mod tidy
+RUN go mod download
 COPY . . 
 RUN --mount=type=cache,target=/root/.cache/go-build go build -o /usr/local/bin/kitchen
 

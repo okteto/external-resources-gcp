@@ -1,9 +1,9 @@
-FROM node:16-slim
+FROM node:24-slim
 
 WORKDIR /usr/src/app
 
-ADD package.json .
-RUN yarn install
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
 COPY public public
 COPY index.js .
 
